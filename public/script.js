@@ -122,6 +122,12 @@ document.addEventListener("DOMContentLoaded", () => {
             formData.entries()
         );
 
+        // Validate subject length
+        if (contactData.subject && contactData.subject.trim().length < 3) {
+            showToast("Subject must be at least 3 characters long.", "error");
+            return;
+        }
+
         // Validate message length
         if (contactData.message && contactData.message.trim().length < 5) {
             showToast("Message must be at least 5 characters long.", "error");
